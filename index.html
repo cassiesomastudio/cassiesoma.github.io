@@ -269,6 +269,21 @@ nav a:hover,.nav a:hover{text-decoration:underline;text-underline-offset:4px}
 footer{background:#171717;color:#FFFFFF;border-color:#171717}
 a:focus-visible,button:focus-visible{outline:3px solid #317C77;outline-offset:4px}
 h2,#about h2,.press-here,p{color:#171717}#about h2:after{background:#81D8D0}.path-card{border-color:#C9CDD0}.studio-card{background:#F2F3F4}.studio-card::before{background:none}.studio-card .path-content h3,.studio-card .path-content p{color:#171717;text-shadow:none}.studio-card::after{color:#545A60}.grooming-card .path-content h3,.grooming-card .path-content p{color:#FFFFFF}.path-avatar{border-color:#81D8D0}.grooming-card::after{color:#FFFFFF}
+
+/* Homepage refinements: shared ivory panels and matching entrance cards */
+body{background:#FAF8F4}
+#about{box-sizing:border-box;max-width:1008px;margin:48px auto 54px;padding:0 24px 0}
+.about-panel{background:#F1EEE7;border:1px solid #E1DED7;border-radius:26px;padding:32px 34px;box-shadow:0 8px 24px rgba(23,23,23,.05)}
+.about-panel h2{margin-top:0}.about-panel p:last-child{margin-bottom:0}
+.pathways{margin-top:30px;align-items:stretch}
+.path-card,.studio-card,.grooming-card{box-sizing:border-box;background:#F1EEE7!important;border:1px solid #E1DED7;min-height:330px;display:flex;flex-direction:column;align-items:center;padding:25px 22px 24px;box-shadow:0 8px 24px rgba(23,23,23,.05)}
+.path-card::before{display:none}.path-card::after,.studio-card::after,.grooming-card::after{color:#545A60}
+.path-card .path-avatar,.path-card .path-grooming-image{display:block;width:170px;height:170px;object-fit:cover;border-radius:50%;border:2px solid #81D8D0;margin:0 auto 20px;box-shadow:0 4px 12px rgba(23,23,23,.12)}
+.path-card .path-content{position:static;text-align:center;width:100%;margin-top:auto}
+.path-card .path-content h3,.path-card .path-content p{color:#171717;text-shadow:none}
+.path-card .path-content p{max-width:none}
+@media(max-width:700px){#about{margin:28px auto 36px;padding:0 18px}.about-panel{padding:24px}.path-card,.studio-card,.grooming-card{min-height:0;padding:22px 18px}.path-card .path-avatar,.path-card .path-grooming-image{width:128px;height:128px}.path-card .path-content h3{font-size:2rem}}
+
 </style>
 </head>
 
@@ -281,6 +296,7 @@ h2,#about h2,.press-here,p{color:#171717}#about h2:after{background:#81D8D0}.pat
 </header>
 
 <section id="about">
+    <div class="about-panel">
     <h2>About</h2>
     <p>
         Cassie Soma is an artist and writer exploring embodiment, femininity, and the quiet rituals of daily life.
@@ -292,6 +308,7 @@ h2,#about h2,.press-here,p{color:#171717}#about h2:after{background:#81D8D0}.pat
         Cassie writes regularly on Substack and shares ongoing photographic series documenting a slow-burn artistic life.
     </p>
 
+    </div>
     <div class="pathways">
         <div class="path-wrap">
             <div class="press-here">Enter here</div>
@@ -305,7 +322,7 @@ h2,#about h2,.press-here,p{color:#171717}#about h2:after{background:#81D8D0}.pat
 
         <div class="path-wrap">
             <div class="press-here">Enter here</div>
-            <a href="grooming.html" class="path-card grooming-card" style="background-image:url('F05B9965-A540-4B0F-9697-633A63BEAAE0.png');">
+            <a href="grooming.html" class="path-card grooming-card"><img class="path-grooming-image" src="F05B9965-A540-4B0F-9697-633A63BEAAE0.png" alt="Grooming Craft">
                 <div class="path-content">
                     <h3>Grooming Craft</h3>
                     <p>Boutique mobile grooming with calm, attentive care.</p>
