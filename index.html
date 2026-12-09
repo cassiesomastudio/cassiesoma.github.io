@@ -294,8 +294,14 @@ body{background:#FAF7F2}.about-panel,.path-card,.studio-card,.grooming-card{back
 #about .studio-philosophy h2:after{display:none}
 .studio-philosophy p{font-family:Baskerville,'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(1.15rem,2.5vw,1.55rem);line-height:1.65;margin:0;color:#171717}
 
-/* Software entrance: below Grooming Craft on desktop, third on mobile. */
-@media(min-width:900px){.software-wrap{grid-column:2}}
+/* Software entrance: a smaller, secondary card centered below the main entrances. */
+.software-wrap{width:70%;max-width:330px;align-self:center;margin-inline:auto}
+.software-card.path-card{min-height:0;padding:16px 12px}
+.software-card.path-card .path-avatar{width:85px;height:85px;margin-bottom:10px}
+.software-card.path-card .path-content h3{font-size:1.35rem}
+.software-card.path-card .path-content p{font-size:.85rem;line-height:1.4}
+@media(min-width:900px){.software-wrap{grid-column:1 / -1;width:calc((100% - 26px)/4);justify-self:center}}
+@media(max-width:700px){.software-wrap{width:70%}.software-card.path-card .path-avatar{width:64px;height:64px}}
 </style>
 </head>
 
