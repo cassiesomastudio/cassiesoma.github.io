@@ -293,6 +293,9 @@ body{background:#FAF7F2}.about-panel,.path-card,.studio-card,.grooming-card{back
 .studio-philosophy h2{font-family:Georgia,serif!important;font-style:normal!important;font-size:.72rem!important;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
 #about .studio-philosophy h2:after{display:none}
 .studio-philosophy p{font-family:Baskerville,'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(1.15rem,2.5vw,1.55rem);line-height:1.65;margin:0;color:#171717}
+
+/* Software entrance: below Grooming Craft on desktop, third on mobile. */
+@media(min-width:900px){.software-wrap{grid-column:2}}
 </style>
 </head>
 
@@ -301,7 +304,7 @@ body{background:#FAF7F2}.about-panel,.path-card,.studio-card,.grooming-card{back
 <header>
     <img class="brand-seal" src="cassie-soma-studio-logo.png" onerror="this.onerror=null;this.src='cassie-soma-studio-logo-gold.jpg'" alt="Cassie Soma Studio emblem">
     <h1>Cassie Soma Studio</h1>
-    <div class="subtitle">Photography · Writing · Embodied Art · Grooming Craft</div>
+    <div class="subtitle">Photography · Writing · Embodied Art · Grooming Craft · Software Development</div>
 </header>
 
 <section id="about">
@@ -341,6 +344,15 @@ body{background:#FAF7F2}.about-panel,.path-card,.studio-card,.grooming-card{back
                 <div class="path-content">
                     <h3>Grooming Craft</h3>
                     <p>Boutique mobile grooming with calm, attentive care.</p>
+                </div>
+            </a>
+        </div>
+        <div class="path-wrap software-wrap">
+            <div class="press-here">Enter here</div>
+            <a href="software.html" class="path-card software-card"><svg class="path-avatar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#F1EEE7"/><g stroke="#709C99" stroke-width="2" fill="none"><path d="M49 74L120 44 191 74 162 120 191 166 120 196 49 166 78 120 49 74M120 44L78 120 120 196 162 120 120 44M49 74L162 120 49 166M191 74L78 120 191 166M78 120H162"/></g><g fill="#81D8D0" stroke="#317C77" stroke-width="1.5"><circle cx="49" cy="74" r="8"/><circle cx="120" cy="44" r="8"/><circle cx="191" cy="74" r="8"/><circle cx="78" cy="120" r="8"/><circle cx="162" cy="120" r="8"/><circle cx="49" cy="166" r="8"/><circle cx="120" cy="196" r="8"/><circle cx="191" cy="166" r="8"/></g></svg>
+                <div class="path-content">
+                    <h3>Software Development</h3>
+                    <p>Artificial intelligence, innovation, and technology with purpose.</p>
                 </div>
             </a>
         </div>
