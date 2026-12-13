@@ -375,7 +375,7 @@ body{background:#FAF7F2}.featured-story,.book-card{background:#F4E8EA;border-col
 
 .studio-destinations{display:grid;justify-content:center;gap:12px;margin:32px auto 0;padding-top:24px;border-top:1px solid #C9CDD0;max-width:720px}.studio-destinations .gallery-foot{margin:0;text-align:left}.studio-destinations .gallery-button{justify-content:flex-start}.studio-destinations .gallery-button span{max-width:calc(100vw - 120px)}
 </style>
-</head>
+<meta property="og:type" content="website"><meta property="og:title" content="Cassie Soma Art Studio | Photography, Writing &amp; Embodied Art"><meta property="og:description" content="Explore photography, writing and embodied art by Cassie Soma."><meta property="og:url" content="https://cassiesomastudio.com/studio.html"><meta property="og:image" content="https://cassiesomastudio.com/cassie-soma-studio-logo.png"><style>a:focus-visible,button:focus-visible{outline:3px solid #317C77;outline-offset:4px}img{max-width:100%}footer a{color:inherit}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
 
 <body>
 
@@ -385,9 +385,9 @@ body{background:#FAF7F2}.featured-story,.book-card{background:#F4E8EA;border-col
     <div class="subtitle">Photography · Writing · Embodied Art</div>
 </header>
 
-<nav>
+<nav aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="grooming.html">Grooming Craft</a>
+    <a href="grooming.html">Grooming Craft</a><a href="software.html">Software Development</a>
 </nav>
 
 <div class="container">
@@ -408,6 +408,7 @@ body{background:#FAF7F2}.featured-story,.book-card{background:#F4E8EA;border-col
         </div>
     </section>
 
+    <section aria-labelledby="photography-heading" style="text-align:center;margin:0 auto 40px"><h2 id="photography-heading">Through My Eyes</h2><p>Portraits, landscapes, everyday observations, and embodied self-portraiture.</p><p class="gallery-foot"><a class="gallery-button" href="gallery.html" aria-label="Through My Eyes · Photography Gallery"><svg class="gallery-seal" viewBox="0 0 160 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><path id="gallery-top" d="M 19,80 A 61,61 0 0,1 141,80"/><path id="gallery-bottom" d="M 14,80 A 66,66 0 0,0 146,80"/></defs><circle cx="80" cy="80" r="79" fill="#171717"/><circle cx="80" cy="80" r="75" fill="none" stroke="#81D8D0" stroke-width="2"/><circle cx="80" cy="80" r="71" fill="none" stroke="#81D8D0" stroke-width="1"/><circle cx="80" cy="80" r="49" fill="#F4E8EA"/><g fill="#FAF7F2" font-family="Georgia,serif" text-anchor="middle"><text font-size="11" letter-spacing="1"><textPath href="#gallery-top" startOffset="50%">THROUGH MY EYES</textPath></text><text font-size="9" letter-spacing=".6"><textPath href="#gallery-bottom" startOffset="50%">PHOTOGRAPHY GALLERY</textPath></text></g><g fill="#81D8D0"><circle cx="20" cy="80" r="2"/><circle cx="140" cy="80" r="2"/></g><g fill="none" stroke="#171717" stroke-width="2" stroke-linejoin="round"><rect x="56" y="66" width="48" height="33" rx="4"/><path d="M66 66l5-7h16l5 7"/><circle cx="80" cy="82.5" r="12"/><circle cx="80" cy="82.5" r="8"/><path d="M94 72h5"/></g></svg><span>Through My Eyes · Photography Gallery</span></a></p></section>
     <section class="published-books" id="published-books" aria-labelledby="published-books-title">
         <h2 id="published-books-title">Published Books</h2>
         <p class="books-intro">Two collections of words, photographs, and moments from a life being lived on my own terms. Available in paperback on Amazon.</p>
@@ -422,22 +423,24 @@ body{background:#FAF7F2}.featured-story,.book-card{background:#F4E8EA;border-col
                 <p>All author royalties from On My Own Terms will be donated to <a href="https://www.themsphx.org/about" target="_blank" rel="noopener noreferrer">thems. phx</a>, a Phoenix-based organization dedicated to fostering connection and learning through art while supporting local artists.</p>
                 <a class="book-buy" href="https://a.co/d/0bsyp764" target="_blank" rel="noopener noreferrer" aria-label="Buy On My Own Terms on Amazon (opens in a new tab)">Buy on Amazon</a>
             </article>
-            <aside class="book-card" id="portrait-idea" aria-labelledby="portrait-idea-title">
-                <h3 id="portrait-idea-title">Put Me in the Frame</h3>
-                <p>What nude self-portrait would you like to see me make? Give me a place, a kind of light, or a scene you can picture. If I make it, I’ll share the photograph and the story behind it.</p>
-                <p><strong>Follow the photographs and their stories.</strong> You can subscribe for free. Paid subscriptions support my writing and photography and include extra images and behind-the-scenes studio notes.</p>
-                <p><a href="https://cassiesomastudio.substack.com/about">Subscribe to Cassie Soma Studio on Substack</a></p>
-            </aside>
+            
             <article class="book-card" aria-labelledby="grooming-table-title">
                 <h3 id="grooming-table-title">Notes from the Grooming Table</h3>
                 <p>Reflections from Cassie Soma’s life as a mobile dog groomer, bringing together the dogs, the people who love them, and the moments that stay with her after the day’s work is done. Funny encounters, difficult days, and small acts of trust reveal the patience, attention, and care at the heart of the craft.</p>
                 <p>A personal look at the relationships and everyday experiences that shape a working life, one dog at a time.</p>
+                <p>My intention is to donate author royalties from Notes from the Grooming Table to the <a href="https://www.aspca.org/">ASPCA</a>.</p>
                 <a class="book-buy" href="https://a.co/d/0h6uOzJd" target="_blank" rel="noopener noreferrer" aria-label="Buy Notes from the Grooming Table on Amazon (opens in a new tab)">Buy on Amazon</a>
             </article>
         </div>
     </section>
 
 
+<section class="book-card" id="portrait-idea" aria-labelledby="portrait-idea-title">
+                <h3 id="portrait-idea-title">Put Me in the Frame</h3>
+                <p>What nude self-portrait would you like to see me make? Give me a place, a kind of light, or a scene you can picture. If I make it, I’ll share the photograph and the story behind it.</p>
+                <p><strong>Follow the photographs and their stories.</strong> You can subscribe for free. Paid subscriptions support my writing and photography and include extra images and behind-the-scenes studio notes.</p>
+                <p><a href="https://cassiesomastudio.substack.com/about">Subscribe to Cassie Soma Studio on Substack</a></p>
+            </section>
     <section class="featured-story" aria-labelledby="tula-street-title">
         <p class="label">Serialized fiction</p>
         <h2 id="tula-street-title">Tula Street</h2>
@@ -528,8 +531,8 @@ body{background:#FAF7F2}.featured-story,.book-card{background:#F4E8EA;border-col
 
     </section>
 
-<div class="studio-destinations"><p class="gallery-foot"><a class="gallery-button" href="https://cassiesomastudio.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Explore and subscribe on Substack (opens in a new tab)"><svg class="gallery-seal" viewBox="0 0 160 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="80" r="79" fill="#171717"/><circle cx="80" cy="80" r="75" fill="none" stroke="#81D8D0" stroke-width="2"/><circle cx="80" cy="80" r="71" fill="none" stroke="#81D8D0" stroke-width="1"/><circle cx="80" cy="80" r="49" fill="#F4E8EA"/><path d="M54 52 H106 M54 63 H106" fill="none" stroke="#171717" stroke-width="5.6"/><path d="M54 74 H106 V110 L80 94 L54 110 Z" fill="#171717"/></svg><span>Explore &amp; Subscribe on Substack</span></a></p>
-<p class="gallery-foot"><a class="gallery-button" href="gallery.html" aria-label="Through My Eyes · Photography Gallery"><svg class="gallery-seal" viewBox="0 0 160 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><path id="gallery-top" d="M 19,80 A 61,61 0 0,1 141,80"/><path id="gallery-bottom" d="M 14,80 A 66,66 0 0,0 146,80"/></defs><circle cx="80" cy="80" r="79" fill="#171717"/><circle cx="80" cy="80" r="75" fill="none" stroke="#81D8D0" stroke-width="2"/><circle cx="80" cy="80" r="71" fill="none" stroke="#81D8D0" stroke-width="1"/><circle cx="80" cy="80" r="49" fill="#F4E8EA"/><g fill="#FAF7F2" font-family="Georgia,serif" text-anchor="middle"><text font-size="11" letter-spacing="1"><textPath href="#gallery-top" startOffset="50%">THROUGH MY EYES</textPath></text><text font-size="9" letter-spacing=".6"><textPath href="#gallery-bottom" startOffset="50%">PHOTOGRAPHY GALLERY</textPath></text></g><g fill="#81D8D0"><circle cx="20" cy="80" r="2"/><circle cx="140" cy="80" r="2"/></g><g fill="none" stroke="#171717" stroke-width="2" stroke-linejoin="round"><rect x="56" y="66" width="48" height="33" rx="4"/><path d="M66 66l5-7h16l5 7"/><circle cx="80" cy="82.5" r="12"/><circle cx="80" cy="82.5" r="8"/><path d="M94 72h5"/></g></svg><span>Through My Eyes · Photography Gallery</span></a></p>
+<section class="featured-story" aria-labelledby="inquiries-title"><h2 id="inquiries-title">Exhibitions, Publications &amp; Inquiries</h2><p>For editorial, gallery, exhibition, image licensing or collaboration inquiries, please contact Cassie through <a href="https://cassiesomastudio.substack.com/about">Cassie Soma Studio on Substack</a>.</p></section><div class="studio-destinations"><p class="gallery-foot"><a class="gallery-button" href="https://cassiesomastudio.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Explore and subscribe on Substack (opens in a new tab)"><svg class="gallery-seal" viewBox="0 0 160 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="80" r="79" fill="#171717"/><circle cx="80" cy="80" r="75" fill="none" stroke="#81D8D0" stroke-width="2"/><circle cx="80" cy="80" r="71" fill="none" stroke="#81D8D0" stroke-width="1"/><circle cx="80" cy="80" r="49" fill="#F4E8EA"/><path d="M54 52 H106 M54 63 H106" fill="none" stroke="#171717" stroke-width="5.6"/><path d="M54 74 H106 V110 L80 94 L54 110 Z" fill="#171717"/></svg><span>Explore &amp; Subscribe on Substack</span></a></p>
+
 </div>
 </div>
 <footer>
