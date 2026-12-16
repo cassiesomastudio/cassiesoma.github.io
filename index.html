@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="studio-music-page" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -303,7 +303,8 @@ body{background:#FAF7F2}.about-panel,.path-card,.studio-card,.grooming-card{back
 @media(min-width:900px){.software-wrap{grid-column:1 / -1;width:calc((100% - 26px)/4);justify-self:center}}
 @media(max-width:700px){.software-wrap{width:70%}.software-card.path-card .path-avatar{width:64px;height:64px}}
 </style>
-<meta name="description" content="Cassie Soma Studio: photography, writing, professional mobile pet grooming and independent software development."><link rel="canonical" href="https://cassiesomastudio.com/"><meta property="og:type" content="website"><meta property="og:title" content="Cassie Soma Studio"><meta property="og:description" content="Cassie Soma Studio: photography, writing, professional mobile pet grooming and independent software development."><meta property="og:url" content="https://cassiesomastudio.com/"><meta property="og:image" content="https://cassiesomastudio.com/cassie-soma-studio-logo.png"><style>a:focus-visible,button:focus-visible{outline:3px solid #317C77;outline-offset:4px}img{max-width:100%}footer a{color:inherit}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
+<meta name="description" content="Cassie Soma Studio: photography, writing, professional mobile pet grooming and independent software development."><link rel="canonical" href="https://cassiesomastudio.com/"><meta property="og:type" content="website"><meta property="og:title" content="Cassie Soma Studio"><meta property="og:description" content="Cassie Soma Studio: photography, writing, professional mobile pet grooming and independent software development."><meta property="og:url" content="https://cassiesomastudio.com/"><meta property="og:image" content="https://cassiesomastudio.com/cassie-soma-studio-logo.png"><style>a:focus-visible,button:focus-visible{outline:3px solid #317C77;outline-offset:4px}img{max-width:100%}footer a{color:inherit}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style><link rel="stylesheet" href="assets/music/control.css">
+</head>
 
 <body>
 
@@ -378,5 +379,12 @@ body{background:#FAF7F2}.about-panel,.path-card,.studio-card,.grooming-card{back
     <a href="grooming.html">Grooming</a> · <a href="studio.html">Art Studio</a> · <a href="software.html">Software Development</a><br>© Cassie Soma Studio
 </footer>
 
+<div class="studio-music" role="group" aria-label="Page music" data-studio-music>
+  <audio preload="none" loop data-src="assets/music/home.mp3"></audio>
+  <button type="button" aria-pressed="false" hidden><span aria-hidden="true">♪</span> <span data-music-label>Music off</span></button>
+  <a href="music-credits.html">Credits</a>
+  <span role="status"></span>
+</div>
+<script src="assets/music/control.js" defer></script>
 </body>
 </html>
