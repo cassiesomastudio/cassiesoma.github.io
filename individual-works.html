@@ -5,7 +5,7 @@
 <meta name="rating" content="adult">
 <link rel="canonical" href="https://cassiesomastudio.com/individual-works.html">
 <title>Individual Works | Cassie Soma Studio</title>
-<meta name="description" content="A future gallery for individual fine-art photographs by Cassie Soma. Intended for viewers aged 18 and over.">
+<meta name="description" content="A gallery for individual fine-art photographs by Cassie Soma. Intended for viewers aged 18 and over.">
 <style>
 :root{--paper:#faf7f2;--ink:#171717;--muted:#545a60;--rule:#d8d5cd;--accent:#245f5b}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}header,main,footer{width:min(100% - 2rem,66rem);margin-inline:auto}header{padding:1.2rem 0;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:var(--accent);text-underline-offset:.19em}.brand{font:1.28rem Georgia,serif;text-decoration:none}main{padding-block:2.8rem}.eyebrow{color:var(--muted);font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600}h1,h2,h3{font-family:Georgia,serif;line-height:1.14;font-weight:400;margin:.25em 0}h1{font-size:clamp(2.4rem,7vw,4.7rem)}h2{font-size:clamp(1.65rem,4.5vw,2.45rem)}h3{font-size:1.2rem}.lede{max-width:53ch}.muted{color:var(--muted)}.notice{max-width:63ch;border-left:2px solid var(--rule);padding-left:1rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,.5fr);gap:2rem}.collection{border-top:1px solid var(--rule);padding-top:1.25rem;margin-bottom:2.2rem}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--rule)}.item p{margin:0}.cart{align-self:start;border:1px solid var(--rule);padding:1rem 1.2rem;position:sticky;top:1rem}.totals{display:grid;grid-template-columns:1fr auto;gap:.25rem .7rem;margin:1rem 0}.totals dt,.totals dd{margin:0}.totals :nth-last-child(-n+2){font-weight:650}button{font:inherit;border:1px solid var(--accent);color:var(--ink);background:transparent;border-radius:.18rem;padding:.42rem .65rem;min-height:2.75rem;cursor:pointer}button.primary{color:var(--paper);background:var(--accent)}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}summary{cursor:pointer;text-underline-offset:.17em}footer{border-top:1px solid var(--rule);padding:1.2rem 0 2.5rem;color:var(--muted)}#manifest{padding-inline-start:1.25rem}@media(max-width:720px){.layout{grid-template-columns:1fr;gap:1rem}.cart{position:static}.item{gap:.4rem}.item button{font-size:.87rem}}@media(max-width:350px){.item{grid-template-columns:1fr}.item button{justify-self:start}}
 
@@ -14,7 +14,7 @@
 .card figure{margin:0 0 .65rem;background:#eee8df;display:grid;place-items:center;min-height:14rem;padding:.65rem}
 .card img{display:block;width:100%;height:14rem;object-fit:contain}
 .card h3{margin:0 0 .35rem}.card p{margin:0 0 .65rem}
-.price{font-variant-numeric:tabular-nums;font-weight:650}.card .interest{margin-top:auto;align-self:start}
+.price{font-variant-numeric:tabular-nums;font-weight:650}.formats{padding:0;list-style:none;margin:0 0 1.1rem}.formats li{border-top:1px solid var(--rule);padding:.5rem 0}.formats small{display:block;color:var(--muted)}#close-age{margin-top:1.4rem}.card h2{font-size:clamp(1.3rem,3.5vw,1.75rem)}.card .interest{margin-top:auto;align-self:start}
 .offer{border:1px solid var(--rule);padding:1rem 1.25rem;margin:1rem 0 1.35rem}
 .interest{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .75rem;color:var(--paper);background:var(--accent);border-radius:.18rem;text-decoration:none}
 .collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
@@ -32,7 +32,8 @@
   <template id="age-template">
     <p class="eyebrow">Embodied art · Cassie Soma Studio</p><h1 id="gallery-heading" tabindex="-1">Individual Works</h1>
     <p class="lede">A gallery for individual photographs, apart from the curated exhibition sequences. Prints will be made to order on Hahnemühle Photo Rag, a 308 gsm matte cotton paper.</p>
-    <p class="notice muted">The first print releases are coming soon. In the meantime, you can <a href="print-shop.html">browse the exhibition prints</a>.</p>
+    <p id="availability" class="notice muted">The first print releases are coming soon. In the meantime, you can <a href="print-shop.html">browse the exhibition prints</a>.</p>
+    <p id="format-note" class="muted" hidden>Dimensions are in inches. Paper size is the size of the sheet; image size is the area occupied by the photograph. Original proportions are preserved. PPI describes the resolution at the listed image size.</p>
     <section id="works" class="grid" aria-label="Individual fine art works" hidden></section>
     <button type="button" id="close-age">Close the gallery</button>
   </template>
@@ -75,33 +76,75 @@
 })();
 
 </script>
+<script type="application/json" id="works-manifest">[{"sku":"IW-001","title":"Seated beside the lattice curtain","displayAsset":"gallery-images/individual-works/iw-001-seated-beside-the-lattice-curtain.webp","sizes":[{"paper":[6,4],"image":[1.96,1.71],"ppi":240,"price":35}]},{"sku":"IW-002","title":"Hands on hips in silhouette","displayAsset":"gallery-images/individual-works/iw-002-hands-on-hips-in-silhouette.webp","sizes":[{"paper":[4,6],"image":[1.8,2.21],"ppi":300,"price":35}]},{"sku":"IW-004","title":"Seated with a dog in her lap","displayAsset":"gallery-images/individual-works/iw-004-seated-with-a-dog-in-her-lap.webp","sizes":[{"paper":[4,6],"image":[1.9,2.14],"ppi":250,"price":35}]},{"sku":"IW-005","title":"Leaning into warm curtain light","displayAsset":"gallery-images/individual-works/iw-005-leaning-into-warm-curtain-light.webp","sizes":[{"paper":[8,10],"image":[4.16,8.69],"ppi":250,"price":60},{"paper":[4,6],"image":[2.63,5.5],"ppi":395,"price":35}]},{"sku":"IW-006","title":"Hat and yellow Jeep","displayAsset":"gallery-images/individual-works/iw-006-hat-and-yellow-jeep.webp","sizes":[{"paper":[12,16],"image":[9.26,12.35],"ppi":250,"price":90},{"paper":[8,10],"image":[7.12,9.5],"ppi":325,"price":60},{"paper":[4,6],"image":[3.5,4.67],"ppi":661,"price":35}]},{"sku":"IW-008","title":"At the patio threshold","displayAsset":"gallery-images/individual-works/iw-008-at-the-patio-threshold.webp","sizes":[{"paper":[4,6],"image":[1.62,3.51],"ppi":250,"price":35}]},{"sku":"IW-010","title":"Morning mug with a dog","displayAsset":"gallery-images/individual-works/iw-010-morning-mug-with-a-dog.webp","sizes":[{"paper":[4,6],"image":[1.53,3.31],"ppi":250,"price":35}]},{"sku":"IW-011","title":"Red lingerie mirror portrait","displayAsset":"gallery-images/individual-works/iw-011-red-lingerie-mirror-portrait.webp","sizes":[{"paper":[4,6],"image":[2.05,4.45],"ppi":300,"price":35}]},{"sku":"IW-013","title":"Seated with a mug by the sofa","displayAsset":"gallery-images/individual-works/iw-013-seated-with-a-mug-by-the-sofa.webp","sizes":[{"paper":[4,6],"image":[2.61,3.25],"ppi":300,"price":35}]},{"sku":"IW-014","title":"Seated on dark blue bedding","displayAsset":"gallery-images/individual-works/iw-014-seated-on-dark-blue-bedding.webp","sizes":[{"paper":[4,6],"image":[2.93,3.66],"ppi":300,"price":35}]},{"sku":"IW-015","title":"Backlit figure, one shoulder turned","displayAsset":"gallery-images/individual-works/iw-015-backlit-figure-one-shoulder-turned.webp","sizes":[{"paper":[4,6],"image":[1.63,3.46],"ppi":300,"price":35}]},{"sku":"IW-016","title":"Backlit figure, both arms raised","displayAsset":"gallery-images/individual-works/iw-016-backlit-figure-both-arms-raised.webp","sizes":[{"paper":[4,6],"image":[1.61,3.29],"ppi":300,"price":35}]},{"sku":"IW-018","title":"Mirrored portrait in pink light","displayAsset":"gallery-images/individual-works/iw-018-mirrored-portrait-in-pink-light.webp","sizes":[{"paper":[6,4],"image":[2.5,2.39],"ppi":300,"price":35}]},{"sku":"IW-019","title":"Reclining while reading","displayAsset":"gallery-images/individual-works/iw-019-reclining-while-reading.webp","sizes":[{"paper":[4,6],"image":[3.02,4.35],"ppi":300,"price":35}]},{"sku":"IW-020","title":"Reclining with a glass of wine","displayAsset":"gallery-images/individual-works/iw-020-reclining-with-a-glass-of-wine.webp","sizes":[{"paper":[4,6],"image":[2.88,2.97],"ppi":300,"price":35}]},{"sku":"IW-021","title":"Shadow falling beside the curtain","displayAsset":"gallery-images/individual-works/iw-021-shadow-falling-beside-the-curtain.webp","sizes":[{"paper":[4,6],"image":[1.95,5.5],"ppi":411,"price":35}]},{"sku":"IW-022","title":"Portrait with glasses by the curtain","displayAsset":"gallery-images/individual-works/iw-022-portrait-with-glasses-by-the-curtain.webp","sizes":[{"paper":[12,16],"image":[9.26,12.35],"ppi":250,"price":90},{"paper":[8,10],"image":[7.12,9.5],"ppi":325,"price":60},{"paper":[4,6],"image":[3.5,4.67],"ppi":661,"price":35}]},{"sku":"IW-024","title":"First Portrait With the Fuji","displayAsset":"gallery-images/individual-works/iw-024-first-portrait-with-the-fuji.webp","sizes":[{"paper":[6,4],"image":[4.96,3.5],"ppi":329,"price":35}]},{"sku":"IW-025","title":"Small Rituals","displayAsset":"gallery-images/individual-works/iw-025-small-rituals.webp","sizes":[{"paper":[10,8],"image":[6.14,5.98],"ppi":250,"price":60},{"paper":[6,4],"image":[3.6,3.5],"ppi":426,"price":35}]},{"sku":"IW-028","title":"Sofa portrait with mug, looking away","displayAsset":"gallery-images/individual-works/iw-028-sofa-portrait-with-mug-looking-away.webp","sizes":[{"paper":[4,6],"image":[2.67,3.33],"ppi":300,"price":35}]},{"sku":"IW-029","title":"The Quiet Room","displayAsset":"gallery-images/individual-works/iw-029-the-quiet-room.webp","sizes":[{"paper":[6,4],"image":[2.68,2.47],"ppi":300,"price":35}]},{"sku":"IW-031","title":"Outdoor portrait in black, smiling","displayAsset":"gallery-images/individual-works/iw-031-outdoor-portrait-in-black-smiling.webp","sizes":[{"paper":[12,16],"image":[9.26,12.35],"ppi":250,"price":90},{"paper":[8,10],"image":[7.12,9.5],"ppi":325,"price":60},{"paper":[4,6],"image":[3.5,4.67],"ppi":661,"price":35}]},{"sku":"IW-032","title":"Outdoor portrait in black, looking into the lens","displayAsset":"gallery-images/individual-works/iw-032-outdoor-portrait-in-black-looking-into-the-lens.webp","sizes":[{"paper":[12,16],"image":[8.98,11.22],"ppi":240,"price":90},{"paper":[8,10],"image":[7.18,8.98],"ppi":300,"price":60},{"paper":[4,6],"image":[3.5,4.37],"ppi":615,"price":35}]},{"sku":"IW-051","title":"An Unusual Route","displayAsset":"gallery-images/individual-works/iw-051-an-unusual-route.webp","sizes":[{"paper":[8,10],"image":[6.15,7.71],"ppi":250,"price":60},{"paper":[4,6],"image":[3.5,4.39],"ppi":439,"price":35}]}]</script>
 <script type="module">
-// Add works only after Cassie approves the specific photograph and listing.
-// Configure each as { sku, title, description, displayAsset, sizes }; displayAsset must be
-// a reduced-resolution, permanently credited site-local image (not an original).
-const works = [];
-const retail = new Map([['4 × 6',35],['8 × 10',60],['12 × 16',90]]);
-const known = new Set();
+// Only approved works and reduced-resolution, permanently watermarked display assets.
+// The deployment serializer must escape less-than signs in JSON.
+let works=[];
+try{const data=JSON.parse(document.getElementById('works-manifest').textContent);if(Array.isArray(data))works=data;}catch{}
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+function dimensions(value){
+  if(Array.isArray(value))value=value.join(' × ');
+  if(typeof value!=='string')return null;
+  const match=value.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*[x×]\s*([0-9]+(?:\.[0-9]+)?)(?:\s*(?:in\.?|"))?$/i);
+  if(!match)return null;
+  const numbers=match.slice(1).map(Number);
+  return numbers.every(n=>Number.isFinite(n)&&n>0)?numbers:null;
+}
+function normalize(offer){
+  if(!offer||typeof offer!=='object')return null;
+  const {ppi,price}=offer;
+  const paper=dimensions(offer.paper),image=dimensions(offer.image);
+  if(!paper||!image||!Number.isFinite(ppi)||ppi<=0||!Number.isFinite(price)||price<=0)return null;
+  const sortedPaper=[...paper].sort((a,b)=>a-b),sortedImage=[...image].sort((a,b)=>a-b);
+  if(sortedImage.some((n,i)=>n>sortedPaper[i]))return null;
+  return {paper:paper.join(' × '),image:image.join(' × '),ppi,price};
+}
+function emailLink(title){
+  const link=document.createElement('a');link.className='interest';link.textContent='Email me at launch';
+  if(title)link.setAttribute('aria-label','Email me at launch about '+title);
+  const subject='Fine art print launch';
+  const body='Hi Cassie, please let me know when the fine art print shop opens.'+(title?'\n\nI’m interested in: '+title:'');
+  link.href='mailto:cassiesomastudio@substack.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);return link;
+}
 function render(){
   const host=document.getElementById('works');if(!host||host.children.length)return;
-  known.clear();
+  const seen=new Set();
   for(const work of works){
-    if(!/^IW-[0-9]+$/.test(work.sku||'')||known.has(work.sku)||typeof work.title!=='string'||!work.title.trim()||
-       !/^gallery-images\/individual-works\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(work.displayAsset||''))continue;
-    const sizes=Array.isArray(work.sizes)?[...new Set(work.sizes)].filter(size=>retail.has(size)):[];
+    if(!work||typeof work!=='object'||typeof work.sku!=='string'||!/^IW-[0-9]+$/.test(work.sku)||seen.has(work.sku)||
+       typeof work.title!=='string'||!work.title.trim()||typeof work.displayAsset!=='string'||
+       !/^gallery-images\/individual-works\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(work.displayAsset))continue;
+    const unique=new Set();
+    const sizes=(Array.isArray(work.sizes)?work.sizes:[]).map(normalize).filter(size=>{
+      if(!size||unique.has(size.paper))return false;
+      unique.add(size.paper);return true;
+    });
     if(!sizes.length)continue;
-    known.add(work.sku);
-    const card=document.createElement('article');card.className='card';
+    seen.add(work.sku);
+    const title=work.title.trim(),card=document.createElement('article');card.className='card';
     const figure=document.createElement('figure');const image=document.createElement('img');
-    image.alt=work.title;image.loading='lazy';image.decoding='async';image.src=work.displayAsset;
-    const heading=document.createElement('h2');heading.textContent=work.title;
+    image.alt=title;image.loading='lazy';image.decoding='async';image.src=work.displayAsset;
+    const heading=document.createElement('h2');heading.textContent=title;
     figure.append(image);card.append(figure,heading);
-    if(typeof work.description==='string'&&work.description){const description=document.createElement('p');description.textContent=work.description;card.append(description);}
-    const formats=document.createElement('p');formats.className='price';formats.textContent=sizes.map(size=>size+' in paper · $'+retail.get(size)).join(' / ');card.append(formats);
-    const notice=document.createElement('a');notice.className='interest';notice.textContent='Email me at launch';notice.setAttribute('aria-label','Email me at launch about '+work.title);notice.href='mailto:cassiesomastudio@substack.com?subject='+encodeURIComponent('Fine art print launch')+'&body='+encodeURIComponent('Hi Cassie, please let me know when the fine art print shop opens.\n\nI’m interested in: '+work.title);card.append(notice);
-    host.append(card);
+    if(typeof work.description==='string'&&work.description.trim()){
+      const description=document.createElement('p');description.textContent=work.description.trim();card.append(description);
+    }
+    const formats=document.createElement('ul');formats.className='formats';formats.setAttribute('aria-label','Print sizes and prices');
+    for(const size of sizes){
+      const item=document.createElement('li');const price=document.createElement('span');price.className='price';
+      price.textContent=size.paper+' in paper · '+money.format(size.price);
+      const detail=document.createElement('small');detail.textContent=size.image+' in image · '+size.ppi+' PPI';
+      item.append(price,detail);formats.append(item);
+    }
+    card.append(formats,emailLink(title));host.append(card);
   }
-  host.hidden=host.children.length===0;
+  if(!host.children.length)return;
+  host.hidden=false;
+  document.getElementById('format-note').hidden=false;
+  document.getElementById('availability').replaceChildren(
+    'Print checkout is not open yet. Only emails you send register interest; they do not place or reserve an order. ',
+    emailLink()
+  );
 }
 new MutationObserver(render).observe(document.getElementById('age-content'),{childList:true});
 render();
