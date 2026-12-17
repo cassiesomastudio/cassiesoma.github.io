@@ -20,6 +20,7 @@
 .collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
+.artist-note{grid-column:1/-1;justify-self:center;width:min(100%,53ch);padding:clamp(2.4rem,6vw,4.7rem) .4rem;color:var(--muted);font:1.06rem/1.75 Georgia,serif}.artist-note h2{font:400 1.35rem/1.3 Georgia,serif;color:var(--ink);margin:0 0 1.2rem}.artist-note p{margin:0 0 1.05rem}.artist-note .artist-signature{margin:1.45rem 0 0;font-style:italic}
 </style><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
 <header><a class="brand" href="studio.html">Cassie Soma Studio</a><nav aria-label="Gallery navigation"><a href="embodied-exhibitions.html">Exhibitions</a> · <a href="print-shop.html">Fine art print shop</a></nav></header>
 <main>
@@ -35,6 +36,17 @@
     <p id="availability" class="notice muted">The first print releases are coming soon. In the meantime, you can <a href="print-shop.html">browse the exhibition prints</a>.</p>
     <p id="format-note" class="muted" hidden>Dimensions are in inches. Paper size is the size of the sheet; image size is the area occupied by the photograph. Original proportions are preserved. PPI describes the resolution at the listed image size.</p>
     <section id="works" class="grid" aria-label="Individual fine art works" hidden></section>
+    <template id="artist-note-template">
+      <aside class="artist-note" aria-labelledby="artist-note-title">
+        <h2 id="artist-note-title">The Studio Approves.</h2>
+        <p>When I was a teenager, I briefly dreamed of becoming a model. A modeling studio told me I had the right face, but the wrong body. I walked away from that dream.</p>
+        <p>Decades later, at fifty-three, I find myself standing before a camera again. This time, I am both the artist and the subject. My body is neither an apology nor a negotiation.</p>
+        <p>There is no pushback from the studio.</p>
+        <p>I am the studio.</p>
+        <p>And the studio approves.</p>
+        <p class="artist-signature">— Cassie Soma</p>
+      </aside>
+    </template>
     <button type="button" id="close-age">Close the gallery</button>
   </template>
   <noscript><p>This gallery’s age notice requires JavaScript.</p></noscript>
@@ -144,6 +156,10 @@ function render(){
       card.append(disclosure);
     }
     card.append(emailLink(title));host.append(card);
+    if(seen.size===6){
+      const note=document.getElementById('artist-note-template');
+      if(note)host.append(note.content.cloneNode(true));
+    }
   }
   if(!host.children.length)return;
   host.hidden=false;
