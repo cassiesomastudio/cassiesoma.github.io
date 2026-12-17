@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="rating" content="adult">
+<link rel="canonical" href="https://cassiesomastudio.com/individual-works.html">
+<title>Individual Works | Cassie Soma Studio</title>
+<meta name="description" content="A future gallery for individual fine-art photographs by Cassie Soma. Intended for viewers aged 18 and over.">
+<style>
+:root{--paper:#faf7f2;--ink:#171717;--muted:#545a60;--rule:#d8d5cd;--accent:#245f5b}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}header,main,footer{width:min(100% - 2rem,66rem);margin-inline:auto}header{padding:1.2rem 0;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:var(--accent);text-underline-offset:.19em}.brand{font:1.28rem Georgia,serif;text-decoration:none}main{padding-block:2.8rem}.eyebrow{color:var(--muted);font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600}h1,h2,h3{font-family:Georgia,serif;line-height:1.14;font-weight:400;margin:.25em 0}h1{font-size:clamp(2.4rem,7vw,4.7rem)}h2{font-size:clamp(1.65rem,4.5vw,2.45rem)}h3{font-size:1.2rem}.lede{max-width:53ch}.muted{color:var(--muted)}.notice{max-width:63ch;border-left:2px solid var(--rule);padding-left:1rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,.5fr);gap:2rem}.collection{border-top:1px solid var(--rule);padding-top:1.25rem;margin-bottom:2.2rem}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--rule)}.item p{margin:0}.cart{align-self:start;border:1px solid var(--rule);padding:1rem 1.2rem;position:sticky;top:1rem}.totals{display:grid;grid-template-columns:1fr auto;gap:.25rem .7rem;margin:1rem 0}.totals dt,.totals dd{margin:0}.totals :nth-last-child(-n+2){font-weight:650}button{font:inherit;border:1px solid var(--accent);color:var(--ink);background:transparent;border-radius:.18rem;padding:.42rem .65rem;min-height:2.75rem;cursor:pointer}button.primary{color:var(--paper);background:var(--accent)}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}summary{cursor:pointer;text-underline-offset:.17em}footer{border-top:1px solid var(--rule);padding:1.2rem 0 2.5rem;color:var(--muted)}#manifest{padding-inline-start:1.25rem}@media(max-width:720px){.layout{grid-template-columns:1fr;gap:1rem}.cart{position:static}.item{gap:.4rem}.item button{font-size:.87rem}}@media(max-width:350px){.item{grid-template-columns:1fr}.item button{justify-self:start}}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem}
+.card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--rule);padding:1rem}
+.card figure{margin:0 0 .65rem;background:#eee8df;display:grid;place-items:center;min-height:14rem;padding:.65rem}
+.card img{display:block;width:100%;height:14rem;object-fit:contain}
+.card h3{margin:0 0 .35rem}.card p{margin:0 0 .65rem}
+.price{font-variant-numeric:tabular-nums;font-weight:650}.card .interest{margin-top:auto;align-self:start}
+.offer{border:1px solid var(--rule);padding:1rem 1.25rem;margin:1rem 0 1.35rem}
+.interest{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .75rem;color:var(--paper);background:var(--accent);border-radius:.18rem;text-decoration:none}
+.collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
+</style>
+<header><a class="brand" href="studio.html">Cassie Soma Studio</a><nav aria-label="Gallery navigation"><a href="embodied-exhibitions.html">Exhibitions</a> · <a href="print-shop.html">Fine art print shop</a></nav></header>
+<main>
+  <section id="age-gate" aria-labelledby="gate-heading">
+    <p class="eyebrow">Embodied art · 18+</p><h1 id="gate-heading">Individual Works</h1>
+    <p class="lede">This gallery is intended for adults and may feature artistic nudity. Continue only if you are 18 or older.</p>
+    <button class="primary" type="button" id="enter-age">I am 18 or older</button> <a href="studio.html">Return to the Art Studio</a>
+  </section>
+  <div id="age-content" hidden></div>
+  <template id="age-template">
+    <p class="eyebrow">Embodied art · Cassie Soma Studio</p><h1 id="gallery-heading" tabindex="-1">Individual Works</h1>
+    <p class="lede">A gallery for individual photographs, apart from the curated exhibition sequences. Prints will be made to order on Hahnemühle Photo Rag, a 308 gsm matte cotton paper.</p>
+    <p class="notice muted">The first print releases are coming soon. In the meantime, you can <a href="print-shop.html">browse the exhibition prints</a>.</p>
+    <section id="works" class="grid" aria-label="Individual fine art works" hidden></section>
+    <button type="button" id="close-age">Close the gallery</button>
+  </template>
+  <noscript><p>This gallery’s age notice requires JavaScript.</p></noscript>
+</main>
+<footer>© Cassie Soma Studio. Photographs may not be reproduced without permission.</footer>
+<script>
+(() => {
+  const key = 'cassie-soma.embodied-exhibitions.18-plus.v1';
+  const gate = document.getElementById('age-gate');
+  const content = document.getElementById('age-content');
+  const template = document.getElementById('age-template');
+  const enter = document.getElementById('enter-age');
+  function storage(action, ...args) {
+    try { return window.sessionStorage[action](key, ...args); }
+    catch { return null; }
+  }
+  function open(focus) {
+    if (!content.hasChildNodes()) content.append(template.content.cloneNode(true));
+    gate.hidden = true;
+    content.hidden = false;
+    content.querySelector('#close-age').onclick = () => {
+      storage('removeItem');
+      content.replaceChildren();
+      content.hidden = true;
+      gate.hidden = false;
+      enter.focus();
+      window.scrollTo(0, 0);
+    };
+    if (focus) content.querySelector('#gallery-heading').focus();
+  }
+  enter.onclick = () => { storage('setItem', 'confirmed'); open(true); };
+  if (storage('getItem') === 'confirmed') open(false);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && !gate.hidden && storage('getItem') === 'confirmed') open(false);
+    if (event.persisted && !content.hidden && storage('getItem') !== 'confirmed') {
+      content.replaceChildren(); content.hidden = true; gate.hidden = false;
+    }
+  });
+})();
+
+</script>
+<script type="module">
+// Add works only after Cassie approves the specific photograph and listing.
+// Configure each as { sku, title, description, displayAsset, sizes }; displayAsset must be
+// a reduced-resolution, permanently credited site-local image (not an original).
+const works = [];
+const retail = new Map([['4 × 6',35],['8 × 10',60],['12 × 16',90]]);
+const known = new Set();
+function render(){
+  const host=document.getElementById('works');if(!host||host.children.length)return;
+  known.clear();
+  for(const work of works){
+    if(!/^IW-[0-9]+$/.test(work.sku||'')||known.has(work.sku)||typeof work.title!=='string'||!work.title.trim()||
+       !/^gallery-images\/individual-works\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(work.displayAsset||''))continue;
+    const sizes=Array.isArray(work.sizes)?[...new Set(work.sizes)].filter(size=>retail.has(size)):[];
+    if(!sizes.length)continue;
+    known.add(work.sku);
+    const card=document.createElement('article');card.className='card';
+    const figure=document.createElement('figure');const image=document.createElement('img');
+    image.alt=work.title;image.loading='lazy';image.decoding='async';image.src=work.displayAsset;
+    const heading=document.createElement('h2');heading.textContent=work.title;
+    figure.append(image);card.append(figure,heading);
+    if(typeof work.description==='string'&&work.description){const description=document.createElement('p');description.textContent=work.description;card.append(description);}
+    const formats=document.createElement('p');formats.className='price';formats.textContent=sizes.map(size=>size+' in paper · $'+retail.get(size)).join(' / ');card.append(formats);
+    const notice=document.createElement('a');notice.className='interest';notice.textContent='Email me at launch';notice.setAttribute('aria-label','Email me at launch about '+work.title);notice.href='mailto:cassiesomastudio@substack.com?subject='+encodeURIComponent('Fine art print launch')+'&body='+encodeURIComponent('Hi Cassie, please let me know when the fine art print shop opens.\n\nI’m interested in: '+work.title);card.append(notice);
+    host.append(card);
+  }
+  host.hidden=host.children.length===0;
+}
+new MutationObserver(render).observe(document.getElementById('age-content'),{childList:true});
+render();
+</script>
+</html>
