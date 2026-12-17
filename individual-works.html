@@ -20,7 +20,7 @@
 .collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
-</style>
+</style><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
 <header><a class="brand" href="studio.html">Cassie Soma Studio</a><nav aria-label="Gallery navigation"><a href="embodied-exhibitions.html">Exhibitions</a> · <a href="print-shop.html">Fine art print shop</a></nav></header>
 <main>
   <section id="age-gate" aria-labelledby="gate-heading">
@@ -39,7 +39,7 @@
   </template>
   <noscript><p>This gallery’s age notice requires JavaScript.</p></noscript>
 </main>
-<footer>© <a href="./" style="color:inherit;text-underline-offset:.16em">Cassie Soma Studio</a>. Photographs may not be reproduced without permission.<p class="art-sharing-note" style="max-width:62ch;margin:.75rem auto 0;font-size:.85em;line-height:1.5;text-align:center">Art is meant to be discovered, experienced and shared. Please preserve the artist's watermark and attribution when sharing, so others may discover where the work originated. Purchased fine art prints are produced without watermarks.</p></footer>
+<footer>© <a href="./" style="color:inherit;text-underline-offset:.16em">Cassie Soma Studio</a>. Photographs may not be reproduced without permission.<p class="art-sharing-note" style="max-width:62ch;margin:.75rem auto 0;font-size:.85em;line-height:1.5;text-align:center">Art is meant to be discovered, experienced and shared. Please preserve the artist's watermark and attribution when sharing, so others may discover where the work originated. Purchased fine art prints are produced without the website display watermark. Some early works retain their original embedded artist's watermark, as noted in the catalog.</p></footer>
 <script>
 (() => {
   const key = 'cassie-soma.embodied-exhibitions.18-plus.v1';
@@ -82,6 +82,8 @@
 // The deployment serializer must escape less-than signs in JSON.
 let works=[];
 try{const data=JSON.parse(document.getElementById('works-manifest').textContent);if(Array.isArray(data))works=data;}catch{}
+const embeddedMarks=new Set(["IW-002", "IW-004", "IW-005", "IW-006", "IW-008", "IW-010", "IW-013", "IW-022", "IW-024"]);
+const markNotice="This early work retains its original embedded artist's watermark, which will appear on the purchased print.";
 const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
 function dimensions(value){
   if(Array.isArray(value))value=value.join(' × ');
@@ -136,7 +138,12 @@ function render(){
       const detail=document.createElement('small');detail.textContent=size.image+' in image · '+size.ppi+' PPI';
       item.append(price,detail);formats.append(item);
     }
-    card.append(formats,emailLink(title));host.append(card);
+    card.append(formats);
+    if(embeddedMarks.has(work.sku)){
+      const disclosure=document.createElement('p');disclosure.className='print-watermark-disclosure';disclosure.textContent=markNotice;
+      card.append(disclosure);
+    }
+    card.append(emailLink(title));host.append(card);
   }
   if(!host.children.length)return;
   host.hidden=false;

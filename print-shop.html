@@ -24,7 +24,7 @@
 .collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
-</style>
+</style><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
 <header><a class="brand" href="studio.html">Cassie Soma Studio</a><nav aria-label="Gallery navigation"><a href="embodied-exhibitions.html">Back to exhibitions</a> · <a href="individual-works.html">Individual Works</a></nav></header>
 <main>
   <section id="age-gate" aria-labelledby="gate-heading">
@@ -43,7 +43,7 @@
     <button type="button" id="close-age">Close the print gallery</button>
   </template>
 </main>
-<footer>© <a href="./" style="color:inherit;text-underline-offset:.16em">Cassie Soma Studio</a>. Photographs may not be reproduced without permission.<p class="art-sharing-note" style="max-width:62ch;margin:.75rem auto 0;font-size:.85em;line-height:1.5;text-align:center">Art is meant to be discovered, experienced and shared. Please preserve the artist's watermark and attribution when sharing, so others may discover where the work originated. Purchased fine art prints are produced without watermarks.</p></footer>
+<footer>© <a href="./" style="color:inherit;text-underline-offset:.16em">Cassie Soma Studio</a>. Photographs may not be reproduced without permission.<p class="art-sharing-note" style="max-width:62ch;margin:.75rem auto 0;font-size:.85em;line-height:1.5;text-align:center">Art is meant to be discovered, experienced and shared. Please preserve the artist's watermark and attribution when sharing, so others may discover where the work originated. Purchased fine art prints are produced without the website display watermark. Some early works retain their original embedded artist's watermark, as noted in the catalog.</p></footer>
 <script>
 (() => {
   const key = 'cassie-soma.embodied-exhibitions.18-plus.v1';
@@ -260,6 +260,8 @@ const displayImages = {
   "OMT-11": "gallery-images/on-my-own-terms/11-when-the-mirror-stopped-arguing-with-me.jpg"
 };
 
+const embeddedMarks=new Set(["OMT-03", "OMT-07", "OMT-08", "OMT-11", "PBI-05"]);
+const markNotice="This early work retains its original embedded artist's watermark, which will appear on the purchased print.";
 const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 const money=cents=>currency.format(cents/100);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
@@ -282,14 +284,25 @@ function populate(){
     for(const sku of set.items){const size=prints[sku].paper;formatCounts.set(size,(formatCounts.get(size)||0)+1);}
     const formats=[...formatCounts].sort(([a],[b])=>parseInt(a)-parseInt(b)).map(([size,n])=>n+' at '+paper(size)).join(', ');
     const offer=make('div',undefined,'offer');
-    offer.append(make('h3','Complete '+set.items.length+'-print collection'),make('p',money(set.cents)+(savings>0?' · Save '+money(savings)+' compared with individual prints.':''),'price'),make('p','Paper sizes: '+formats+'.'),inquire(set.title+' collection'));
+    offer.append(make('h3','Complete '+set.items.length+'-print collection'),make('p',money(set.cents)+(savings>0?' · Save '+money(savings)+' compared with individual prints.':''),'price'),make('p','Paper sizes: '+formats+'.'));
+    const marked=set.items.filter(sku=>embeddedMarks.has(sku));
+    if(marked.length){
+      const group=make('div',undefined,'print-watermark-disclosure');
+      group.append(make('p',marked.length+' of '+set.items.length+' prints retain their original embedded artist’s watermark on the purchased print:'));
+      const affected=make('ul');
+      for(const sku of marked)affected.append(make('li',prints[sku].title));
+      group.append(affected);offer.append(group);
+    }
+    offer.append(inquire(set.title+' collection'));
     const list=make('div',undefined,'grid');
     for(const sku of set.items){
       const item=prints[sku],card=make('article',undefined,'card'),figure=make('figure'),img=document.createElement('img');
       img.alt='Photograph: '+item.title;img.loading='lazy';img.decoding='async';img.src=displayImages[sku];
       figure.append(img);
       card.append(figure,make('h3',item.title),make('p',paper(item.paper)+' paper · '+money(item.cents),'price'),
-        make('p','Image area approx. '+item.image.join(' × ')+' in','muted'),inquire(item.title));
+        make('p','Image area approx. '+item.image.join(' × ')+' in','muted'));
+      if(embeddedMarks.has(sku))card.append(make('p',markNotice,'print-watermark-disclosure'));
+      card.append(inquire(item.title));
       list.append(card);
     }
     section.append(heading,offer,list);host.append(section);
