@@ -1,0 +1,10 @@
+.site-visit-count {
+  margin: 0 auto;
+  padding: .45rem 1.25rem .55rem;
+  color: #545b5a;
+  background: #f7f6f3;
+  font: .75rem/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.site-visit-count[hidden] { display: none !important; }
