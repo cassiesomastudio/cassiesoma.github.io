@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Preview the fine art print collections from Cassie Soma Studio and request a launch notification. 18+ artistic photography.">
+<meta name="rating" content="adult">
+<meta property="og:title" content="Fine Art Print Shop Preview | Cassie Soma Studio">
+<meta property="og:description" content="Two curated photographic print collections. Preview the catalog and request a launch notification. 18+.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cassiesomastudio.com/print-shop.html">
+<link rel="canonical" href="https://cassiesomastudio.com/print-shop.html">
+<title>Fine Art Prints | Cassie Soma Studio</title>
+<style>
+:root{--paper:#faf7f2;--ink:#171717;--muted:#545a60;--rule:#d8d5cd;--accent:#245f5b}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}header,main,footer{width:min(100% - 2rem,66rem);margin-inline:auto}header{padding:1.2rem 0;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:var(--accent);text-underline-offset:.19em}.brand{font:1.28rem Georgia,serif;text-decoration:none}main{padding-block:2.8rem}.eyebrow{color:var(--muted);font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600}h1,h2,h3{font-family:Georgia,serif;line-height:1.14;font-weight:400;margin:.25em 0}h1{font-size:clamp(2.4rem,7vw,4.7rem)}h2{font-size:clamp(1.65rem,4.5vw,2.45rem)}h3{font-size:1.2rem}.lede{max-width:53ch}.muted{color:var(--muted)}.notice{max-width:63ch;border-left:2px solid var(--rule);padding-left:1rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,.5fr);gap:2rem}.collection{border-top:1px solid var(--rule);padding-top:1.25rem;margin-bottom:2.2rem}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--rule)}.item p{margin:0}.cart{align-self:start;border:1px solid var(--rule);padding:1rem 1.2rem;position:sticky;top:1rem}.totals{display:grid;grid-template-columns:1fr auto;gap:.25rem .7rem;margin:1rem 0}.totals dt,.totals dd{margin:0}.totals :nth-last-child(-n+2){font-weight:650}button{font:inherit;border:1px solid var(--accent);color:var(--ink);background:transparent;border-radius:.18rem;padding:.42rem .65rem;min-height:2.75rem;cursor:pointer}button.primary{color:var(--paper);background:var(--accent)}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}summary{cursor:pointer;text-underline-offset:.17em}footer{border-top:1px solid var(--rule);padding:1.2rem 0 2.5rem;color:var(--muted)}#manifest{padding-inline-start:1.25rem}@media(max-width:720px){.layout{grid-template-columns:1fr;gap:1rem}.cart{position:static}.item{gap:.4rem}.item button{font-size:.87rem}}@media(max-width:350px){.item{grid-template-columns:1fr}.item button{justify-self:start}}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem}
+.card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--rule);padding:1rem}
+.card figure{margin:0 0 .65rem;background:#eee8df;display:grid;place-items:center;min-height:14rem;padding:.65rem}
+.card img{display:block;width:100%;height:14rem;object-fit:contain}
+.card h3{margin:0 0 .35rem}.card p{margin:0 0 .65rem}
+.price{font-variant-numeric:tabular-nums;font-weight:650}.card .interest{margin-top:auto;align-self:start}
+.offer{border:1px solid var(--rule);padding:1rem 1.25rem;margin:1rem 0 1.35rem}
+.interest{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .75rem;color:var(--paper);background:var(--accent);border-radius:.18rem;text-decoration:none}
+.collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
+</style>
+<header><a class="brand" href="studio.html">Cassie Soma Studio</a><a href="embodied-exhibitions.html">Back to exhibitions</a></header>
+<main>
+  <section id="age-gate" aria-labelledby="gate-heading">
+    <p class="eyebrow">Embodied art · 18+</p><h1 id="gate-heading">Fine art print shop</h1>
+    <p class="lede">This catalog includes artistic nudity. Continue only if you are 18 or older.</p>
+    <button class="primary" type="button" id="enter-age">I am 18 or older</button> <a href="studio.html">Return to the Art Studio</a>
+  </section>
+  <div id="age-content" hidden></div>
+  <template id="age-template">
+    <p class="eyebrow">Embodied art · Cassie Soma Studio</p><h1 id="gallery-heading" tabindex="-1">Fine art prints</h1>
+    <p class="lede">Archival giclée prints on Hahnemühle Photo Rag, a 308 gsm matte, acid-free, 100% cotton paper. Each photograph retains its original proportions; paper size and printed image size may differ.</p>
+    <p class="notice muted"><strong>Shop preview.</strong> Orders and payments aren’t open yet. Planned standard U.S. shipping: $17.50 per order, subject to final confirmation.</p>
+    <p><a class="interest" href="mailto:cassiesomastudio@substack.com?subject=Fine%20art%20print%20launch&amp;body=Hi%20Cassie%2C%20please%20let%20me%20know%20when%20the%20fine%20art%20print%20shop%20opens.">Email me at launch</a></p>
+    <p class="muted">This opens a draft in your email app. Send it to join the launch list, with no obligation. You can also <a href="https://cassiesomastudio.substack.com/about">contact the studio on Substack</a>.</p>
+    <div id="print-catalog"></div>
+    <button type="button" id="close-age">Close the print gallery</button>
+  </template>
+</main>
+<footer>© Cassie Soma Studio. Photographs may not be reproduced without permission.</footer>
+<script>
+(() => {
+  const key = 'cassie-soma.embodied-exhibitions.18-plus.v1';
+  const gate = document.getElementById('age-gate');
+  const content = document.getElementById('age-content');
+  const template = document.getElementById('age-template');
+  const enter = document.getElementById('enter-age');
+  function storage(action, ...args) {
+    try { return window.sessionStorage[action](key, ...args); }
+    catch { return null; }
+  }
+  function open(focus) {
+    if (!content.hasChildNodes()) content.append(template.content.cloneNode(true));
+    gate.hidden = true;
+    content.hidden = false;
+    content.querySelector('#close-age').onclick = () => {
+      storage('removeItem');
+      content.replaceChildren();
+      content.hidden = true;
+      gate.hidden = false;
+      enter.focus();
+      window.scrollTo(0, 0);
+    };
+    if (focus) content.querySelector('#gallery-heading').focus();
+  }
+  enter.onclick = () => { storage('setItem', 'confirmed'); open(true); };
+  if (storage('getItem') === 'confirmed') open(false);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && !gate.hidden && storage('getItem') === 'confirmed') open(false);
+    if (event.persisted && !content.hidden && storage('getItem') !== 'confirmed') {
+      content.replaceChildren(); content.hidden = true; gate.hidden = false;
+    }
+  });
+})();
+
+</script>
+<script type="module">
+const prints = {
+  "OMT-01": {
+    "title": "Affirming Shadow",
+    "paper": "12x16",
+    "image": [
+      10.08,
+      13.44
+    ],
+    "cents": 9000
+  },
+  "OMT-02": {
+    "title": "A Different Mirror",
+    "paper": "4x6",
+    "image": [
+      3.5,
+      4.67
+    ],
+    "cents": 3500
+  },
+  "OMT-03": {
+    "title": "The Light Before Work",
+    "paper": "8x10",
+    "image": [
+      7.12,
+      9.5
+    ],
+    "cents": 6000
+  },
+  "OMT-04": {
+    "title": "Before the First Appointment: Second Layer",
+    "paper": "8x10",
+    "image": [
+      7.12,
+      9.5
+    ],
+    "cents": 6000
+  },
+  "OMT-05": {
+    "title": "Before the First Appointment: First Layer",
+    "paper": "8x10",
+    "image": [
+      7.12,
+      9.5
+    ],
+    "cents": 6000
+  },
+  "OMT-06": {
+    "title": "Sorry, It’s Just Who I Am",
+    "paper": "8x10",
+    "image": [
+      7.24,
+      7.77
+    ],
+    "cents": 6000
+  },
+  "OMT-07": {
+    "title": "Sorry, It’s Just Who She Is",
+    "paper": "4x6",
+    "image": [
+      2.67,
+      5.19
+    ],
+    "cents": 3500
+  },
+  "OMT-08": {
+    "title": "Love on a Tuesday",
+    "paper": "4x6",
+    "image": [
+      2.55,
+      4.79
+    ],
+    "cents": 3500
+  },
+  "OMT-09": {
+    "title": "Just Being Seen Without Trying to Become Anything",
+    "paper": "4x6",
+    "image": [
+      3.5,
+      4.67
+    ],
+    "cents": 3500
+  },
+  "OMT-10": {
+    "title": "At 53, Cassie Is Still Becoming",
+    "paper": "8x10",
+    "image": [
+      7.13,
+      9.5
+    ],
+    "cents": 6000
+  },
+  "OMT-11": {
+    "title": "When the Mirror Stopped Arguing With Me",
+    "paper": "4x6",
+    "image": [
+      2.65,
+      5.5
+    ],
+    "cents": 3500
+  },
+  "PBI-01": {
+    "title": "A Moment of Stillness",
+    "paper": "4x6",
+    "image": [
+      2.75,
+      2.75
+    ],
+    "cents": 3500
+  },
+  "PBI-02": {
+    "title": "In Familiar Company",
+    "paper": "4x6",
+    "image": [
+      2.56,
+      3.2
+    ],
+    "cents": 3500
+  },
+  "PBI-03": {
+    "title": "Never Quite Alone",
+    "paper": "4x6",
+    "image": [
+      2.76,
+      4.84
+    ],
+    "cents": 3500
+  },
+  "PBI-04": {
+    "title": "The First to Reach Me",
+    "paper": "4x6",
+    "image": [
+      2.61,
+      4.85
+    ],
+    "cents": 3500
+  },
+  "PBI-05": {
+    "title": "Love Without Conditions",
+    "paper": "4x6",
+    "image": [
+      2.44,
+      2.9
+    ],
+    "cents": 3500
+  },
+  "PBI-06": {
+    "title": "Returning to the Ordinary",
+    "paper": "4x6",
+    "image": [
+      2.76,
+      4.07
+    ],
+    "cents": 3500
+  }
+};
+const collections = {
+  'PBI-SET': {title:'Presence Before Interpretation', cents:18000, items:Object.keys(prints).filter(sku=>sku.startsWith('PBI-'))},
+  'OMT-SET': {title:'On My Own Terms', cents:49500, items:Object.keys(prints).filter(sku=>sku.startsWith('OMT-'))}
+};
+const displayImages = {
+  "PBI-01": "gallery-images/presence-before-interpretation/01-a-moment-of-stillness.png",
+  "PBI-02": "gallery-images/presence-before-interpretation/02-in-familiar-company.jpg",
+  "PBI-03": "gallery-images/presence-before-interpretation/03-never-quite-alone.jpg",
+  "PBI-04": "gallery-images/presence-before-interpretation/04-the-first-to-reach-me.jpg",
+  "PBI-05": "gallery-images/presence-before-interpretation/05-love-without-conditions.jpg",
+  "PBI-06": "gallery-images/presence-before-interpretation/06-returning-to-the-ordinary.jpg",
+  "OMT-01": "gallery-images/on-my-own-terms/01-affirming-shadow.jpg",
+  "OMT-02": "gallery-images/on-my-own-terms/02-a-different-mirror.jpg",
+  "OMT-03": "gallery-images/on-my-own-terms/03-the-light-before-work.jpg",
+  "OMT-04": "gallery-images/on-my-own-terms/04-before-the-first-appointment-second-layer.jpg",
+  "OMT-05": "gallery-images/on-my-own-terms/05-before-the-first-appointment-first-layer.jpg",
+  "OMT-06": "gallery-images/on-my-own-terms/06-sorry-its-just-who-i-am.jpg",
+  "OMT-07": "gallery-images/on-my-own-terms/07-sorry-its-just-who-she-is.jpg",
+  "OMT-08": "gallery-images/on-my-own-terms/08-love-on-a-tuesday.jpg",
+  "OMT-09": "gallery-images/on-my-own-terms/09-just-being-seen-without-trying-to-become-anything.jpg",
+  "OMT-10": "gallery-images/on-my-own-terms/10-at-53-cassie-is-still-becoming.jpg",
+  "OMT-11": "gallery-images/on-my-own-terms/11-when-the-mirror-stopped-arguing-with-me.jpg"
+};
+
+const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const money=cents=>currency.format(cents/100);
+const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
+const paper=s=>s.replace('x',' × ')+' in';
+const contact='cassiesomastudio@substack.com';
+function inquire(title){
+  const a=make('a','Email me at launch','interest');
+  const body='Hi Cassie, please let me know when the fine art print shop opens.\n\nI’m interested in: '+title+'\n';
+  a.href='mailto:'+contact+'?subject='+encodeURIComponent('Fine art print launch')+'&body='+encodeURIComponent(body);
+  a.setAttribute('aria-label','Email me at launch about '+title);
+  return a;
+}
+function populate(){
+  const host=document.getElementById('print-catalog');if(!host||host.children.length)return;
+  for(const [setSku,set] of Object.entries(collections)){
+    const section=make('section',undefined,'collection');const heading=make('h2',set.title);
+    heading.id=setSku.toLowerCase();section.setAttribute('aria-labelledby',heading.id);
+    const savings=set.items.reduce((sum,sku)=>sum+prints[sku].cents,0)-set.cents;
+    const formatCounts=new Map();
+    for(const sku of set.items){const size=prints[sku].paper;formatCounts.set(size,(formatCounts.get(size)||0)+1);}
+    const formats=[...formatCounts].sort(([a],[b])=>parseInt(a)-parseInt(b)).map(([size,n])=>n+' at '+paper(size)).join(', ');
+    const offer=make('div',undefined,'offer');
+    offer.append(make('h3','Complete '+set.items.length+'-print collection'),make('p',money(set.cents)+(savings>0?' · Save '+money(savings)+' compared with individual prints.':''),'price'),make('p','Paper sizes: '+formats+'.'),inquire(set.title+' collection'));
+    const list=make('div',undefined,'grid');
+    for(const sku of set.items){
+      const item=prints[sku],card=make('article',undefined,'card'),figure=make('figure'),img=document.createElement('img');
+      img.alt='Photograph: '+item.title;img.loading='lazy';img.decoding='async';img.src=displayImages[sku];
+      figure.append(img);
+      card.append(figure,make('h3',item.title),make('p',paper(item.paper)+' paper · '+money(item.cents),'price'),
+        make('p','Image area approx. '+item.image.join(' × ')+' in','muted'),inquire(item.title));
+      list.append(card);
+    }
+    section.append(heading,offer,list);host.append(section);
+  }
+}
+const gateContent=document.getElementById('age-content');
+new MutationObserver(populate).observe(gateContent,{childList:true});
+populate();
+
+</script>
+</html>
