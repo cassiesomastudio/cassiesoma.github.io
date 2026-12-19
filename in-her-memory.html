@@ -19,6 +19,12 @@ p{margin:.7rem 0 1.1rem;max-width:64ch}.back{font-size:.86rem;margin:0 0 clamp(1
 .panel{margin-top:clamp(1.8rem,5vw,2.8rem);padding-top:clamp(1.15rem,4vw,1.7rem);border-top:1px solid var(--line)}
 dl{margin:0 0 1.5rem;max-width:66ch}.fact{display:grid;grid-template-columns:minmax(7rem,30%) minmax(0,1fr);gap:.25rem 1rem;border-bottom:1px solid var(--line);padding:.58rem 0}dt{font-weight:640}dd{margin:0}
 @media(max-width:480px){.fact{grid-template-columns:minmax(0,1fr);gap:.12rem}}
+#availability .listing-available,#availability .listing-hold,#availability .listing-sold{display:none}
+#availability[data-state="available"] .listing-available,#availability[data-state="hold"] .listing-hold,#availability[data-state="sold"] .listing-sold{display:block}
+#availability[data-state="available"] .listing-other,#availability[data-state="hold"] .listing-other,#availability[data-state="sold"] .listing-other{display:none}
+.asking-price{font:1.6rem/1.25 Georgia,serif;margin:.3rem 0 .72rem}
+a.inquire[href],a.inquire[href]:visited{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%;padding:.38rem .95rem;border-radius:.2rem;background:var(--teal);color:#fff;text-decoration:none}
+a.inquire[href]:hover{background:#164b47}.inquiry-note{font-size:.9rem;color:var(--subtle)}
 </style>
 </head>
 <body>
@@ -46,9 +52,17 @@ dl{margin:0 0 1.5rem;max-width:66ch}.fact{display:grid;grid-template-columns:min
 </dl>
 </section>
 
-<section class="panel" id="availability" aria-labelledby="available-heading">
+<section class="panel" id="availability" data-state="available" aria-labelledby="available-heading">
 <h2 id="available-heading">Availability</h2>
-<p>This artwork is not available for purchase yet.</p>
+<div class="listing-available">
+<p class="asking-price">$1,000 asking price</p>
+<p>To inquire, please share your name, email address, and whether you’d prefer local pickup or shipping. If shipping, include your postal code for a quote.</p>
+<p><a class="inquire" href="mailto:cassiesomastudioart.untrained402@passinbox.com?subject=In%20Her%20Memory%20purchase%20inquiry&amp;body=Hello%2C%0A%0AI%E2%80%99m%20interested%20in%20In%20Her%20Memory.%0A%0AName%3A%0AEmail%3A%0ALocal%20pickup%20or%20shipping%3A%0AShipping%20postal%20code%20(if%20applicable)%3A">Inquire about the portrait</a></p>
+<p class="inquiry-note">Please don’t send payment or card details. An inquiry does not reserve the artwork. Cassie Soma Studio will confirm availability with you directly.</p>
+</div>
+<p class="listing-hold">This artwork is on hold.</p>
+<p class="listing-sold">This artwork has sold.</p>
+<p class="listing-other">This artwork is not currently available for inquiries.</p>
 </section>
 </main>
 <footer>Cassie Soma Studio</footer>
