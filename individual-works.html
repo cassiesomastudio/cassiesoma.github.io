@@ -125,7 +125,7 @@ function emailLink(title){
   if(title)link.setAttribute('aria-label','Email me at launch about '+title);
   const subject='Fine art print launch';
   const body='Hi Cassie, please let me know when the fine art print shop opens.'+(title?'\n\nI’m interested in: '+title:'');
-  link.href='mailto:cassiesomastudio@substack.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);return link;
+  link.href='mailto:cassiesomastudioart.untrained402@passinbox.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);return link;
 }
 function render(){
   const host=document.getElementById('works');if(!host||host.children.length)return;
@@ -178,4 +178,6 @@ function render(){
 new MutationObserver(render).observe(document.getElementById('age-content'),{childList:true});
 render();
 </script>
+<div class="studio-music adult-gallery-music" role="group" aria-label="Gallery music" data-studio-music hidden><audio preload="none" loop data-src="assets/music/art.mp3"></audio><button type="button" aria-pressed="false" hidden><span aria-hidden="true">♪</span> <span data-music-label>Music off</span></button><a href="music-credits.html">Music credits</a><span role="status"></span></div><script defer src="assets/music/control.js?v=gallery-session-1"></script>
+</body>
 </html>

@@ -276,7 +276,7 @@ const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',ma
 const money=cents=>currency.format(cents/100);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const paper=s=>s.replace('x',' × ')+' in';
-const contact='cassiesomastudio@substack.com';
+const contact='cassiesomastudioart.untrained402@passinbox.com';
 function inquire(title){
   const a=make('a','Email me at launch','interest');
   const body='Hi Cassie, please let me know when the fine art print shop opens.\n\nI’m interested in: '+title+'\n';
@@ -323,4 +323,6 @@ new MutationObserver(populate).observe(gateContent,{childList:true});
 populate();
 
 </script>
+<div class="studio-music adult-gallery-music" role="group" aria-label="Gallery music" data-studio-music hidden><audio preload="none" loop data-src="assets/music/art.mp3"></audio><button type="button" aria-pressed="false" hidden><span aria-hidden="true">♪</span> <span data-music-label>Music off</span></button><a href="music-credits.html">Music credits</a><span role="status"></span></div><script defer src="assets/music/control.js?v=gallery-session-1"></script>
+</body>
 </html>
