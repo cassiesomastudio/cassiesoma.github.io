@@ -25,6 +25,9 @@ dl{margin:0 0 1.5rem;max-width:66ch}.fact{display:grid;grid-template-columns:min
 .asking-price{font:1.6rem/1.25 Georgia,serif;margin:.3rem 0 .72rem}
 a.inquire[href],a.inquire[href]:visited{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%;padding:.38rem .95rem;border-radius:.2rem;background:var(--teal);color:#fff;text-decoration:none}
 a.inquire[href]:hover{background:#164b47}.inquiry-note{font-size:.9rem;color:var(--subtle)}
+.memorial-gate{margin:1rem 0 1.8rem}.memorial-action{font:inherit;min-height:44px;padding:.35rem .8rem;background:var(--teal);color:#fff;border:0;border-radius:.2rem;cursor:pointer}.memorial-action:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.memorial-hero,.memorial-photo{margin:0}.memorial-hero{max-width:42rem;margin:1rem 0 1.6rem}.memorial-hero img,.memorial-photo img{width:100%;height:auto;display:block}.memorial-photo img{max-height:30rem;object-fit:contain;background:#f3efe9}.memorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1.15rem}.memorial-grid figcaption,.memorial-hero figcaption{font-size:.88rem;color:var(--subtle);margin:.35rem 0}
+@media(max-width:520px){.memorial-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -34,12 +37,22 @@ a.inquire[href]:hover{background:#164b47}.inquiry-note{font-size:.9rem;color:var
 <p class="eyebrow">A single framed work</p>
 <h1>In Her Memory</h1>
 
+<section id="memorial-gate" class="panel memorial-gate" aria-labelledby="memorial-gate-heading">
+<h2 id="memorial-gate-heading">View the photographs</h2>
+<p>Photographs are available to viewers aged 18 and older. The tribute and artwork details are available below.</p>
+<button id="memorial-enter" type="button" class="memorial-action">I am 18 or older. View photographs.</button>
+<noscript><p>JavaScript is required to view the photographs.</p></noscript>
+</section>
+<div id="memorial-hero" hidden></div>
+<template id="memorial-hero-template"><figure class="memorial-hero"><img src="gallery-images/memorial/in-her-memory-framed.jpg" alt="Full view of the black-and-white portrait in its silver-tone frame and dark mat" width="988" height="865" decoding="async"><figcaption>Full view of the framed artwork</figcaption></figure></template>
 <section aria-label="In remembrance">
 <p>This photographic portrait, believed to date from the early 2000s, depicts my late stepmother, a registered nurse and dedicated mental health patients' rights advocate for Orange County, California. Her professional accomplishments included receiving the 2006 Advocate of the Year Award from the California Association of Mental Health Patients’ Rights Advocates.</p>
 <p>She dedicated much of her professional life to protecting the rights, dignity and well-being of people living with mental illness. Although she is no longer with us following her death by suicide, the people she helped remain an important part of her legacy.</p>
 <p><a href="https://www.youtube.com/watch?v=mh52Fpo2XRQ" target="_blank" rel="noreferrer noopener" referrerpolicy="no-referrer">Profiles of Hope — In Her Own Words</a></p>
 </section>
 
+<div id="memorial-views" hidden></div>
+<template id="memorial-views-template"><section class="panel" aria-labelledby="memorial-views-heading"><h2 id="memorial-views-heading">Closer views</h2><div class="memorial-grid"><figure class="memorial-photo"><img src="gallery-images/memorial/in-her-memory-composition.jpg" alt="Close view of the photographic composition and mat" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Composition</figcaption></figure><figure class="memorial-photo"><img src="gallery-images/memorial/in-her-memory-detail-left.jpg" alt="Close view of the left side of the mounted print" width="776" height="950" loading="lazy" decoding="async"><figcaption>Left detail</figcaption></figure><figure class="memorial-photo"><img src="gallery-images/memorial/in-her-memory-detail-right.jpg" alt="Close view of the right side of the mounted print" width="760" height="950" loading="lazy" decoding="async"><figcaption>Right detail</figcaption></figure><figure class="memorial-photo"><img src="gallery-images/memorial/in-her-memory-alternate.jpg" alt="Alternate angle of the entire framed artwork" width="1094" height="950" loading="lazy" decoding="async"><figcaption>Alternate framed view</figcaption></figure></div><button id="memorial-close" class="memorial-action" type="button">Hide photographs</button></section></template>
 <section class="panel" aria-labelledby="details-heading">
 <h2 id="details-heading">About the framed work</h2>
 <dl>
@@ -66,5 +79,28 @@ a.inquire[href]:hover{background:#164b47}.inquiry-note{font-size:.9rem;color:var
 </section>
 </main>
 <footer>Cassie Soma Studio</footer>
+<script>
+(() => {
+  const key='cassie-soma.embodied-exhibitions.18-plus.v1';
+  const el=id=>document.getElementById(id);
+  const gate=el('memorial-gate'), enter=el('memorial-enter');
+  const hosts=[el('memorial-hero'),el('memorial-views')];
+  function storage(method,...values){try{return sessionStorage[method](key,...values)}catch{return null}}
+  function close(focus){
+    for(const host of hosts){host.replaceChildren();host.hidden=true;}
+    gate.hidden=false;
+    if(focus){enter.focus();enter.scrollIntoView({block:'nearest'});}
+  }
+  function open(focus){
+    for(const host of hosts){if(!host.hasChildNodes())host.append(el(host.id+'-template').content.cloneNode(true));host.hidden=false;}
+    gate.hidden=true;
+    el('memorial-close').onclick=()=>{storage('removeItem');close(true);};
+    if(focus){hosts[0].tabIndex=-1;hosts[0].focus();}
+  }
+  enter.onclick=()=>{storage('setItem','confirmed');open(true);};
+  if(storage('getItem')==='confirmed')open(false);
+  addEventListener('pageshow',e=>{if(e.persisted){if(storage('getItem')==='confirmed')open(false);else close(false);}});
+})();
+</script>
 </body>
 </html>
