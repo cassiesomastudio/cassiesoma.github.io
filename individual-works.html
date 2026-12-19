@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html class="studio-music-page" lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="rating" content="adult">
@@ -22,7 +22,8 @@
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
 .artist-note{grid-column:1/-1;justify-self:center;width:min(100%,53ch);padding:clamp(2.4rem,6vw,4.7rem) .4rem;color:var(--muted);font:1.06rem/1.75 Georgia,serif}.artist-note h2{font:400 1.35rem/1.3 Georgia,serif;color:var(--ink);margin:0 0 1.2rem}.artist-note p{margin:0 0 1.05rem}.artist-note .artist-signature{margin:1.45rem 0 0;font-style:italic}
-</style><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
+</style>
+<link rel="stylesheet" href="assets/studio-refinement.css"><link rel="stylesheet" href="assets/music/control.css"><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
 <header><a class="brand" href="studio.html">Cassie Soma Studio</a><nav aria-label="Gallery navigation"><a href="embodied-exhibitions.html">Exhibitions</a> · <a href="print-shop.html">Fine art print shop</a></nav></header>
 <main>
   <section id="age-gate" aria-labelledby="gate-heading">
@@ -69,8 +70,10 @@
     if (!content.hasChildNodes()) content.append(template.content.cloneNode(true));
     gate.hidden = true;
     content.hidden = false;
+    window.dispatchEvent(new Event('studio:age-open'));
     content.querySelector('#close-age').onclick = () => {
       storage('removeItem');
+      window.dispatchEvent(new Event('studio:age-close'));
       content.replaceChildren();
       content.hidden = true;
       gate.hidden = false;
@@ -84,6 +87,7 @@
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && !gate.hidden && storage('getItem') === 'confirmed') open(false);
     if (event.persisted && !content.hidden && storage('getItem') !== 'confirmed') {
+      window.dispatchEvent(new Event('studio:age-close'));
       content.replaceChildren(); content.hidden = true; gate.hidden = false;
     }
   });

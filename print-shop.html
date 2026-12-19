@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html class="studio-music-page" lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Preview Cassie Soma’s archival photography prints on Hahnemühle Photo Rag, including On My Own Terms and Presence Before Interpretation. Shop preview, 18+.">
@@ -25,7 +25,8 @@
 .collection{margin-top:2.4rem}.collection>p{margin:.5rem 0}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.grid{grid-template-columns:1fr}.card img{height:17rem}}
-</style><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
+</style>
+<link rel="stylesheet" href="assets/studio-refinement.css"><link rel="stylesheet" href="assets/music/control.css"><style>.print-watermark-disclosure{font-size:.85rem;line-height:1.5;margin:.42rem 0 1rem;color:inherit}.offer .print-watermark-disclosure{max-width:66ch}</style>
 <header><a class="brand" href="studio.html">Cassie Soma Studio</a><nav aria-label="Gallery navigation"><a href="embodied-exhibitions.html">Back to exhibitions</a> · <a href="individual-works.html">Individual Works</a></nav></header>
 <main>
   <section id="age-gate" aria-labelledby="gate-heading">
@@ -39,9 +40,12 @@
     <p class="eyebrow">Embodied art · Cassie Soma Studio</p><h1 id="gallery-heading" tabindex="-1">Fine art prints</h1>
     <p class="lede">Archival giclée prints on Hahnemühle Photo Rag, a 308 gsm matte, acid-free, 100% cotton paper. Each photograph retains its original proportions; paper size and printed image size may differ.</p>
     <p class="notice muted"><strong>Shop preview.</strong> Orders and payments aren’t open yet. Planned standard U.S. shipping: $17.50 per order, subject to final confirmation.</p>
-    <p><a class="interest" href="mailto:cassiesomastudio@substack.com?subject=Fine%20art%20print%20launch&amp;body=Hi%20Cassie%2C%20please%20let%20me%20know%20when%20the%20fine%20art%20print%20shop%20opens.">Email me at launch</a></p>
-    <p class="muted">This opens a draft in your email app. Send it to join the launch list, with no obligation. You can also <a href="https://cassiesomastudio.substack.com/about">contact the studio on Substack</a>.</p>
-    <div id="print-catalog"></div>
+    <p><a class="interest" href="mailto:cassiesomastudioart.untrained402@passinbox.com?subject=Fine%20art%20print%20launch&amp;body=Hi%20Cassie%2C%20please%20let%20me%20know%20when%20the%20fine%20art%20print%20shop%20opens.">Email me at launch</a></p>
+    <p class="muted">This opens a draft in your email app. Send it to join the launch list, with no obligation.</p>
+    <div class="print-collection-entrances studio-art-grid" aria-label="See the photographs in their exhibitions">
+<a class="studio-art-card" href="gallery-embodied.html"><img class="gallery-card-image" src="gallery-images/on-my-own-terms/01-affirming-shadow.jpg" alt="Affirming Shadow, from On My Own Terms" width="825" height="1100" loading="lazy"><span><strong>On My Own Terms</strong><small>View the exhibition</small></span></a>
+<a class="studio-art-card" href="presence-before-interpretation.html"><img class="gallery-card-image" src="gallery-images/presence-before-interpretation/01-a-moment-of-stillness.png" alt="A Moment of Stillness, from Presence Before Interpretation" width="826" height="826" loading="lazy"><span><strong>Presence Before Interpretation</strong><small>View the exhibition</small></span></a>
+</div><div id="print-catalog"></div>
     <button type="button" id="close-age">Close the print gallery</button>
   </template>
 </main>
@@ -61,8 +65,10 @@
     if (!content.hasChildNodes()) content.append(template.content.cloneNode(true));
     gate.hidden = true;
     content.hidden = false;
+    window.dispatchEvent(new Event('studio:age-open'));
     content.querySelector('#close-age').onclick = () => {
       storage('removeItem');
+      window.dispatchEvent(new Event('studio:age-close'));
       content.replaceChildren();
       content.hidden = true;
       gate.hidden = false;
@@ -76,6 +82,7 @@
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && !gate.hidden && storage('getItem') === 'confirmed') open(false);
     if (event.persisted && !content.hidden && storage('getItem') !== 'confirmed') {
+      window.dispatchEvent(new Event('studio:age-close'));
       content.replaceChildren(); content.hidden = true; gate.hidden = false;
     }
   });
