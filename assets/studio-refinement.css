@@ -1,9 +1,9 @@
 
-:root{--studio-link:#245f5b;--studio-link-hover:#164b47;--studio-link-ondark:#a9dbd5}
+:root{--studio-link:#171717;--studio-link-hover:#171717;--studio-link-ondark:#81d8d0}
 a[href],a[href]:visited{color:var(--studio-link);text-decoration-color:currentColor;text-underline-offset:.19em}
 a[href]:hover,a[href]:focus-visible{color:var(--studio-link-hover)}
 footer a[href],header nav a[href],nav[aria-label="Studio navigation"] a[href]{color:var(--studio-link-ondark)}
-a[href]:focus-visible,button:focus-visible{outline:2px solid #317c77;outline-offset:4px}
+a[href]:focus-visible,button:focus-visible{outline:2px solid #545a60;outline-offset:4px}
 header .brand[href]{color:var(--studio-link)}
 header .studio-music a,a.card[href]{text-decoration:none}
 a.card[href] .open{color:var(--studio-link)}
@@ -14,7 +14,7 @@ a[href] .deck{color:var(--quiet,#545a60)}
 .studio-deck{max-width:55ch;margin:0 0 1.35rem;color:#545a60}
 .studio-art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,2vw,1.1rem)}
 a.studio-art-card{background:#fffefa;border:1px solid #dad8d2;border-radius:6px;min-width:0;text-decoration:none;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.studio-art-card:hover{border-color:#317c77}
+.studio-art-card:hover{border-color:#545a60}
 .studio-art-card img{display:block;width:100%;height:clamp(112px,23vw,205px);object-fit:cover;object-position:center 43%;background:#f2f3f4}
 .studio-art-card span{display:block;padding:.75rem clamp(.7rem,2vw,1rem)}
 .studio-art-card strong{font-weight:400;font-size:clamp(.98rem,2.4vw,1.28rem);line-height:1.22;display:block;text-decoration:underline}
@@ -32,4 +32,9 @@ a.studio-art-card{background:#fffefa;border:1px solid #dad8d2;border-radius:6px;
 .dust-thumb{flex-basis:5rem}
 }
 .print-collection-entrances{margin:1.7rem 0 2.25rem}.studio-art-card .gallery-card-image{object-fit:contain;margin:0}.featured-story a[href],.book-buy[href],.gallery-button[href],.book-link[href]{color:var(--studio-link)}footer a[href]{color:var(--studio-link-ondark)}
-nav[aria-label] a[href],nav[aria-label] a[href]:visited,nav[aria-label] a[href]:hover{color:var(--studio-link-ondark)}.studio-music a[href]{color:var(--studio-link)}.studio-art-card[href] small{color:#545a60}.book-card .book-buy[href]{color:#164b47}.featured-story,.frame-section,.published-books{scroll-margin-top:1rem}.frame-opportunities article p:last-child{margin-bottom:.15rem}
+nav[aria-label] a[href],nav[aria-label] a[href]:visited,nav[aria-label] a[href]:hover{color:var(--studio-link-ondark)}.studio-music a[href]{color:var(--studio-link)}.studio-art-card[href] small{color:#545a60}.book-card .book-buy[href]{color:#171717}.featured-story,.frame-section,.published-books{scroll-margin-top:1rem}.frame-opportunities article p:last-child{margin-bottom:.15rem}
+
+/* Brand tiffany and blush on accessible neutral text. */
+a[href]:hover,a[href]:focus-visible{ text-decoration-color:#81d8d0; }
+nav[aria-label] a[href]:hover,footer a[href]:hover{color:#f4e8ea}
+.studio-art-card:hover{border-color:#81d8d0}.gallery-button span{ text-decoration-color:#81d8d0; }
