@@ -7,3 +7,14 @@ header .studio-wordmark-title--hero .studio-wordmark{width:min(100%,440px);margi
 header .studio-wordmark-title--gallery .studio-wordmark{width:min(100%,300px)}
 header .studio-wordmark-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:480px){header .studio-wordmark-title--hero .studio-wordmark{width:min(100%,330px)}header .studio-wordmark-title--gallery{width:min(100%,270px)}}
+
+/* The existing circular company seal is a small secondary mark, not the signature logo. */
+header.company-seal-header{position:relative;box-sizing:border-box}
+header.company-seal-header .studio-company-seal{position:absolute;inset-block-start:14px;inset-inline-end:clamp(14px,2.2vw,28px);display:block;width:64px;height:64px;max-width:none;object-fit:contain;border-radius:50%;margin:0;padding:0;filter:none;box-shadow:none;z-index:2}
+header.company-seal-header--compact{min-height:94px;padding-inline-end:96px}
+@media(max-width:700px){
+  header.company-seal-header .studio-company-seal{inset-block-start:12px;inset-inline-end:14px;width:50px;height:50px}
+  header.company-seal-header--hero:not(.company-seal-header--grooming),header.company-seal-header--gallery{padding-block-start:72px}
+  header.company-seal-header--grooming .mast{padding-block-start:72px}
+  header.company-seal-header--compact{min-height:74px;padding-inline-end:78px}
+}
