@@ -1,0 +1,9 @@
+/* Cassie Soma Studio signature wordmark; scoped to prominent mastheads only. */
+header .studio-wordmark-title{position:relative;max-width:100%;line-height:1}
+header .studio-wordmark-title--hero{display:block}
+header .studio-wordmark-title--gallery{display:inline-block;vertical-align:middle;width:min(100%,300px)}
+header .studio-wordmark-title .studio-wordmark{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:none;margin:0}
+header .studio-wordmark-title--hero .studio-wordmark{width:min(100%,440px);margin-inline:auto}
+header .studio-wordmark-title--gallery .studio-wordmark{width:min(100%,300px)}
+header .studio-wordmark-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:480px){header .studio-wordmark-title--hero .studio-wordmark{width:min(100%,330px)}header .studio-wordmark-title--gallery{width:min(100%,270px)}}
